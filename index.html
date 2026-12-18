@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Two-Kid Times · Stephanie Edition</title>
+<style>
+:root {
+  --bg: #1a1814;
+  --paper: #f7f3eb;
+  --ink: #2c2416;
+  --soft: #e8e0d4;
+  --accent: #8b7355;
+  --highlight: #c9a87c;
+  --kid1: #a67c52;
+  --kid2: #7d8b6a;
+  --self: #9b7b8b;
+  --text: #f0ebe3;
+  --muted: #b8aea0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+header {
+  text-align: center;
+  padding: 1.5rem 1rem 1rem;
+  border-bottom: 1px solid #3a3328;
+}
+.masthead {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+h1 {
+  font-size: 1.8rem;
+  font-weight: normal;
+  letter-spacing: -0.02em;
+  margin: 0.2rem 0;
+}
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--highlight);
+  font-style: italic;
+}
+.edition {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 0.8rem;
+  background: #221e18;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+nav button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+}
+nav button.active { color: var(--highlight); border-bottom: 1px solid var(--highlight); }
+main { padding: 1.2rem 1rem; max-width: 480px; margin: 0 auto; }
+.section { display: none; }
+.section.active { display: block; }
+h2 {
+  font-size: 1.3rem;
+  font-weight: normal;
+  margin-bottom: 0.8rem;
+  color: var(--highlight);
+}
+.card {
+  background: #262119;
+  border: 1px solid #3a3328;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.card h3 { font-size: 1rem; margin-bottom: 0.4rem; font-weight: normal; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+button.primary, .add-btn {
+  background: var(--accent);
+  color: #1a1814;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+input, textarea, select {
+  width: 100%;
+  background: #1a1814;
+  border: 1px solid #3a3328;
+  color: var(--text);
+  padding: 0.7rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+textarea { min-height: 80px; resize: vertical; }
+.moment {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.8rem;
+  margin-bottom: 1rem;
+}
+.moment .who { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--highlight); }
+.idea {
+  background: #2a241c;
+  padding: 0.8rem;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+  font-style: italic;
+}
+.skill {
+  border-bottom: 1px solid #3a3328;
+  padding: 0.8rem 0;
+}
+.skill strong { color: var(--highlight); }
+.gratitude-item, .manifest-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed #3a3328;
+  font-size: 0.95rem;
+}
+.little-break {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="masthead">Two little lives. A little room for you.</div>
+  <h1>The Two-Kid Times</h1>
+  <div class="subtitle">THE STEPHANIE EDITION</div>
+  <div class="edition">MADE WITH LOVE, DAILY</div>
+</header>
+<nav>
+  <button class="active" data-section="front">Today</button>
+  <button data-section="kids">Kids Desk</button>
+  <button data-section="self">Little Breaks</button>
+  <button data-section="tools">Tools</button>
+</nav>
+<main>
+  <section id="front" class="section active">
+    <div class="card">
+      <h2>Today's Front Page</h2>
+      <p class="muted">Big news comes in little moments.<br>A funny face. A new word. Five peaceful minutes.</p>
+      <div id="moments-list"></div>
+      <button class="add-btn" onclick="showAddMoment()">+ Add a moment</button>
+    </div>
+  </section>
+  <section id="kids" class="section">
+    <div class="card">
+      <h2>From the kids’ desk</h2>
+      <div class="idea" id="kid1-idea">The little thing I want to remember</div>
+      <button class="primary" onclick="newIdea('kid1')">New headline for Kid One</button>
+      <div class="idea" id="kid2-idea" style="margin-top:1rem">Today’s tiny plot twist</div>
+      <button class="primary" onclick="newIdea('kid2')">New headline for Kid Two</button>
+    </div>
+  </section>
+  <section id="self" class="section">
+    <div class="card">
+      <h2>The Self-Care Column · Just for you</h2>
+      <p class="muted">Your wins make the news, too.<br>A perfect nap? A quiet minute?<br>No need to earn your little break.</p>
+      <div id="self-list"></div>
+      <button class="add-btn" onclick="showAddSelf()">Add one small win</button>
+      <div class="little-break">✧ Organic beauty<br>▷ Reality-TV break<br>A gentle reminder: not everything is yours to fix.</div>
+    </div>
+  </section>
+  <section id="tools" class="section">
+    <div class="card">
+      <h2>DBT Toolbox</h2>
+      <p class="muted">Skills for the everyday weather.</p>
+      <div class="skill"><strong>STOP</strong><br>Stop. Take a step back. Observe. Proceed mindfully.</div>
+      <div class="skill"><strong>TIPP</strong><br>Temperature · Intense exercise · Paced breathing · Paired muscle relaxation.</div>
+      <div class="skill"><strong>Opposite Action</strong><br>When the emotion doesn’t fit the facts, do the opposite of the urge.</div>
+      <div class="skill"><strong>Check the Facts</strong><br>What is the emotion? What are the facts? What interpretations am I making?</div>
+      <button class="primary" onclick="randomDBT()">Give me a skill for right now</button>
+      <p id="dbt-prompt" class="muted" style="margin-top:0.8rem"></p>
+    </div>
+    <div class="card">
+      <h2>Gratitude Garden</h2>
+      <textarea id="gratitude-input" placeholder="Three small things I'm grateful for today..."></textarea>
+      <button class="primary" onclick="saveGratitude()">Plant it</button>
+      <div id="gratitude-list"></div>
+    </div>
+    <div class="card">
+      <h2>Manifestation Corner</h2>
+      <p class="muted">What are you gently calling in?</p>
+      <textarea id="manifest-input" placeholder="I am creating... I am becoming... I welcome..."></textarea>
+      <button class="primary" onclick="saveManifest()">Hold it</button>
+      <div id="manifest-list"></div>
+      <button class="primary" style="margin-top:1rem" onclick="randomAffirmation()">Daily affirmation</button>
+      <p id="affirmation" class="muted" style="margin-top:0.6rem; font-style:italic"></p>
+    </div>
+  </section>
+</main>
+<footer>01 / ∞ · The small things belong on the front page.</footer>
+<script>
+const ideas = {
+  kid1: [
+    "The little thing I want to remember",
+    "A new word that made us laugh",
+    "Five minutes of pure silliness",
+    "The way their face lit up",
+    "Something ordinary that felt magic"
+  ],
+  kid2: [
+    "Today’s tiny plot twist",
+    "The sweet, the silly, the wonderfully ordinary",
+    "A quiet moment that wasn’t quiet at all",
+    "What they taught me without trying",
+    "The smallest victory of the day"
+  ]
+};
+const dbtSkills = [
+  {name: "STOP", text: "Pause. Take one breath. Notice what’s happening inside and outside. Then choose your next move."},
+  {name: "TIPP", text: "Try cold water on your face or wrists. Or pace your breathing: in for 4, out for 6."},
+  {name: "Opposite Action", text: "If you want to hide, take one small step toward connection. If you want to yell, speak softly."},
+  {name: "Check the Facts", text: "Name the emotion. List the actual facts. Separate them from the story your mind is telling."},
+  {name: "Mindfulness", text: "For 60 seconds, just notice: sounds, sensations, one thing you can see. No fixing."}
+];
+const affirmations = [
+  "I am allowed to take up space and rest.",
+  "The little things are enough today.",
+  "I am becoming the person my kids get to watch grow.",
+  "Peace is available in this moment.",
+  "I trust the timing of my life.",
+  "I am doing better than I think."
+];
+function load() {
+  const data = JSON.parse(localStorage.getItem('twokidtimes') || '{"moments":[],"self":[],"gratitude":[],"manifest":[]}');
+  return data;
+}
+function save(data) {
+  localStorage.setItem('twokidtimes', JSON.stringify(data));
+}
+function renderMoments() {
+  const data = load();
+  const el = document.getElementById('moments-list');
+  if (!data.moments.length) {
+    el.innerHTML = '<p class="muted">Your first edition starts here.</p>';
+    return;
+  }
+  el.innerHTML = data.moments.slice(-5).reverse().map(m => `
+    <div class="moment">
+      <div class="who">${m.who}</div>
+      <div>${m.text}</div>
+      <div class="muted" style="font-size:0.75rem">${new Date(m.date).toLocaleDateString()}</div>
+    </div>
+  `).join('');
+}
+function renderSelf() {
+  const data = load();
+  const el = document.getElementById('self-list');
+  el.innerHTML = data.self.slice(-3).reverse().map(s => `<div class="moment"><div>${s}</div></div>`).join('') || '<p class="muted">No small wins yet — that’s okay.</p>';
+}
+function renderGratitude() {
+  const data = load();
+  document.getElementById('gratitude-list').innerHTML = data.gratitude.slice(-5).reverse().map(g => `<div class="gratitude-item">${g}</div>`).join('');
+}
+function renderManifest() {
+  const data = load();
+  document.getElementById('manifest-list').innerHTML = data.manifest.slice(-5).reverse().map(m => `<div class="manifest-item">${m}</div>`).join('');
+}
+function showAddMoment() {
+  const text = prompt("What little moment is worth keeping?");
+  if (!text) return;
+  const who = prompt("Who is this about? (Kid One, Kid Two, or Me)", "Kid One");
+  if (!who) return;
+  const data = load();
+  data.moments.push({who, text, date: Date.now()});
+  save(data);
+  renderMoments();
+}
+function showAddSelf() {
+  const text = prompt("One small win or quiet minute:");
+  if (!text) return;
+  const data = load();
+  data.self.push(text);
+  save(data);
+  renderSelf();
+}
+function newIdea(kid) {
+  const list = ideas[kid];
+  const idea = list[Math.floor(Math.random() * list.length)];
+  document.getElementById(kid + '-idea').textContent = idea;
+}
+function randomDBT() {
+  const skill = dbtSkills[Math.floor(Math.random() * dbtSkills.length)];
+  document.getElementById('dbt-prompt').innerHTML = `<strong>${skill.name}</strong><br>${skill.text}`;
+}
+function saveGratitude() {
+  const text = document.getElementById('gratitude-input').value.trim();
+  if (!text) return;
+  const data = load();
+  data.gratitude.push(text);
+  save(data);
+  document.getElementById('gratitude-input').value = '';
+  renderGratitude();
+}
+function saveManifest() {
+  const text = document.getElementById('manifest-input').value.trim();
+  if (!text) return;
+  const data = load();
+  data.manifest.push(text);
+  save(data);
+  document.getElementById('manifest-input').value = '';
+  renderManifest();
+}
+function randomAffirmation() {
+  document.getElementById('affirmation').textContent = affirmations[Math.floor(Math.random() * affirmations.length)];
+}
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.section).classList.add('active');
+  });
+});
+renderMoments();
+renderSelf();
+renderGratitude();
+renderManifest();
+</script>
+</body>
+</html>
